@@ -42,6 +42,25 @@ Not everything that looks idle should be touched. A good answer says what you wo
 
 > **CloudWatch metrics in this account are not real usage.** The servers are idle test machines. Use `data/usage.json` for utilisation. Memory is only in the usage file.
 
+## Tips (read before you start)
+
+- **Dates and sizes reported by AWS are not real history either.** The environment was built on 2026-12-12, so launch and creation dates show today, and the log group and bucket look empty. `data/usage.json` is the history: trust it over what AWS reports.
+- **Inventory everything at once:** `aws resourcegroupstaggingapi get-resources --profile hackathon --region ap-south-2`
+- **Snapshots:** always add `--owner-ids self`, or you get thousands of public AWS snapshots:
+  `aws ec2 describe-snapshots --owner-ids self --profile hackathon --region ap-south-2`
+- **Volumes:** `describe-volumes` also shows each server's root disk. Those are in the bill too.
+- **Pricing API needs `--region us-east-1`** (it doesn't exist in ap-south-2). Filter by `regionCode`:
+  ```bash
+  aws pricing get-products --profile hackathon --region us-east-1 --service-code AmazonEC2 --filters \
+    Type=TERM_MATCH,Field=regionCode,Value=ap-south-2 Type=TERM_MATCH,Field=instanceType,Value=t3.large \
+    Type=TERM_MATCH,Field=operatingSystem,Value=Linux Type=TERM_MATCH,Field=tenancy,Value=Shared \
+    Type=TERM_MATCH,Field=preInstalledSw,Value=NA Type=TERM_MATCH,Field=capacitystatus,Value=Used
+  ```
+  Usage types in this region start with `APS5-` (e.g. `APS5-EBS:VolumeUsage.gp3`). Public IPv4 is under service `AmazonVPC`.
+- **Watch the units:** gp3 throughput is priced per **GiBps**-month; divide by 1024 for per-MB/s.
+- **Blocked on purpose:** Compute Optimizer, Cost Explorer, Cost Optimization Hub, listing objects or versions in S3. Do the analysis yourself from `data/`.
+- **`terraform plan` will fail for you** (no state, no write access). That's expected: `terraform init`, `fmt` and `validate` work.
+
 ## What to deliver
 
 1. **`submission.json`** in the template's format, one entry per resource you assessed:
