@@ -1,0 +1,19 @@
+{
+  "team": "team-01",
+  "findings": [
+    {
+      "resource_id": "i-0123456789abcdef0",
+      "action": "downsize",
+      "target": "t3.medium",
+      "saving_usd_month": 32.70,
+      "calculation": "(0.0896 - 0.0448) USD/h x 730 h",
+      "risk": "Medium",
+      "rollback": "Stop, change type back, start. About 2 minutes of downtime.",
+      "could_not_know": "Whether a month-end job needs more memory than the 30-day data shows.",
+      "terraform_pr": "https://github.com/<org>/<repo>/pull/1"
+    }
+  ],
+  "_allowed_actions": ["delete", "snapshot_and_delete", "downsize", "modify_volume", "release", "lifecycle_rule", "set_retention", "schedule", "stop", "keep", "needs_decision", "other"],
+  "_allowed_risk": ["Low", "Medium", "High"],
+  "_notes": "One entry per resource. Use 'keep' or 'needs_decision' for resources you looked at and would not change. 'target' is the new size, volume settings, retention or schedule, where it applies."
+}

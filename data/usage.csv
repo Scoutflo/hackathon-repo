@@ -1,0 +1,13 @@
+resource_id,scenario,type,size,env,period,attached,storage_gb_used,disk_iops_p95,notes,disk_mbps_p95,cpu_avg,cpu_p95,mem_avg,mem_p95,net_in_gb,net_out_gb,state,stopped_since,associated,storage_gb,created,storage_gb_current,storage_gb_noncurrent,get_requests_month,put_requests_month,log_stored_gb,log_ingest_gb_month,schedule_notes
+vol-0ce25a4bd1a4d7b7b,S01,ebs-volume,gp3 100 GiB,dev,2026-11-01 to 2026-11-30 (30 days),False,35,0,Unattached since 2026-07-02. Last attached to a deleted dev box.,,,,,,,,,,,,,,,,,,,
+vol-0f06ad977d7dcea5a,S02,ebs-volume,gp2 50 GiB,dev,2026-11-01 to 2026-11-30 (30 days),,,120,Data disk of reports-worker-dev.,5,,,,,,,,,,,,,,,,,,
+i-01d5aaf688d3ac112,S03,ec2-instance,t3.large,dev,2026-11-01 to 2026-11-30 (30 days),,,,"8 GiB RAM installed. Batch report jobs, no customer traffic.",,4,8,15,22,2.1,0.9,,,,,,,,,,,,
+i-0ba6e39853bc335cf,S04,ec2-instance,t3.large,prod,2026-11-01 to 2026-11-30 (30 days),,,,8 GiB RAM installed. JVM service with a large in-memory cache.,,3,6,78,86,140,310,,,,,,,,,,,,
+i-0c2b7dc5c772c4ac4,S05,ec2-instance,t3.medium,dev,2026-11-01 to 2026-11-30 (30 days),,12,,Stopped for the whole period. Owner unknown.,,,,,,,,stopped,2026-08-14,,,,,,,,,,
+eipalloc-0268863196970d996,S06,elastic-ip,1 IPv4,,2026-11-01 to 2026-11-30 (30 days),,,,Not associated with anything for the whole period.,,,,,,,,,,False,,,,,,,,,
+snap-0e6c554b9e2334a77,S07,ebs-snapshot,60 GiB source,,2026-11-01 to 2026-11-30 (30 days),,,,Source volume no longer exists. Tag Purpose=old-migration.,,,,,,,,,,,60,2025-03-18,,,,,,,
+build-artifacts-676897631997-ap-south-2,S08,s3-bucket,versioned,prod,2026-11-01 to 2026-11-30 (30 days),,,,"Versioning on, no lifecycle rules. Build artifacts overwritten on every CI run. No retention requirement on record.",,,,,,,,,,,,,50,1800,120,3000,,,
+/app/orders-api,S09,log-group,never expire,prod,2026-11-01 to 2026-11-30 (30 days),,,,Retention: never expire. Oldest events from 2024.,,,,,,,,,,,,,,,,,400,25,
+vol-076d9e7dce65ab8b2,S10,ebs-volume,gp3 20 GiB 6000 IOPS 500 MB/s,dev,2026-11-01 to 2026-11-30 (30 days),,,300,Provisioned 6000 IOPS / 500 MB/s. Scratch space for report jobs.,20,,,,,,,,,,,,,,,,,,
+i-0a4d5e141fbbf9a9a,S11,ec2-instance,t3.medium,dev,2026-11-01 to 2026-11-30 (30 days),,,,,,12,60,30,55,8,4,,,,,,,,,,,,"Traffic only 09:00-19:00 IST, Monday to Friday. CPU under 1% at all other times."
+i-0eb453c4bbacbd7c6,S12,ec2-instance,t3.small,prod,2026-11-01 to 2026-11-30 (30 days),,,,,,1,3,20,30,0.4,0.2,,,,,,,,,,,,"Near-zero use except a monthly failover test (last: 2026-11-07, CPU p95 70% for 3 h)."

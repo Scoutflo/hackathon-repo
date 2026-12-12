@@ -1,0 +1,24 @@
+resource_id,scenario,description,quantity,unit,unit_price_usd,monthly_usd
+i-01d5aaf688d3ac112,S03,EC2 t3.large Linux on-demand,730,hours,0.0896,65.41
+i-0ba6e39853bc335cf,S04,EC2 t3.large Linux on-demand,730,hours,0.0896,65.41
+i-0a4d5e141fbbf9a9a,S11,EC2 t3.medium Linux on-demand,730,hours,0.0448,32.7
+i-0eb453c4bbacbd7c6,S12,EC2 t3.small Linux on-demand,730,hours,0.0224,16.35
+vol-00189eaaec863981f,,EBS gp3 root volume of s03,8,GB-month,0.0912,0.73
+vol-02e74adc3fb71a901,,EBS gp3 root volume of s04,8,GB-month,0.0912,0.73
+vol-03581253753d54055,,EBS gp3 root volume of s11,8,GB-month,0.0912,0.73
+vol-0a83999deaa721354,,EBS gp3 root volume of s12,8,GB-month,0.0912,0.73
+i-0c2b7dc5c772c4ac4,S05,"EC2 t3.medium (stopped, no compute charge)",0,hours,0.0448,0.0
+vol-02d6611b4cc8926b8,S05,EBS gp3 root volume of stopped server,30,GB-month,0.0912,2.74
+vol-0ce25a4bd1a4d7b7b,S01,EBS gp3 volume,100,GB-month,0.0912,9.12
+vol-0f06ad977d7dcea5a,S02,EBS gp2 volume,50,GB-month,0.114,5.7
+vol-076d9e7dce65ab8b2,S10,EBS gp3 volume,20,GB-month,0.0912,1.82
+vol-076d9e7dce65ab8b2,S10,EBS gp3 provisioned IOPS above 3000,3000,IOPS-month,0.0057,17.1
+vol-076d9e7dce65ab8b2,S10,EBS gp3 provisioned throughput above 125 MB/s,375,MBps-month,0.0456,17.1
+eipalloc-0268863196970d996,S06,"Public IPv4 address, idle",730,hours,0.005,3.65
+snap-0e6c554b9e2334a77,S07,EBS snapshot storage,60,GB-month,0.05,3.0
+build-artifacts-676897631997-ap-south-2,S08,S3 Standard storage (current + noncurrent),1850,GB-month,0.025,46.25
+/app/orders-api,S09,CloudWatch Logs storage,400,GB-month,0.03,12.0
+/app/orders-api,S09,CloudWatch Logs ingestion,25,GB,0.67,16.75
+,,Subtotal,,,,318.02
+,,GST 18% (estimated),,,,57.24
+,,Total (estimated),,,,375.26
