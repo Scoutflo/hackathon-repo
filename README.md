@@ -1,5 +1,7 @@
 # Scoutflo Cloud Bill Hackathon: participant handover
 
+> Quick start: see [Scoutflo-Cloud-Bill-Hackathon-Participant-Guide.pdf](Scoutflo-Cloud-Bill-Hackathon-Participant-Guide.pdf).
+
 ## The problem
 
 A small team runs a handful of services on AWS. Their bill keeps growing and nobody has looked at it in a year. You have **read-only access** to their environment. Find where the money is wasted, say how much each fix saves, how risky it is, and write the fix in Terraform.
